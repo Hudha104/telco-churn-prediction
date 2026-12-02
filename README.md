@@ -9,7 +9,7 @@ Test set: 1,409 customers (20% stratified hold-out, 374 churners). Metrics are f
 | Model | Setting | Accuracy | Precision | Recall | F1 | ROC-AUC |
 |---|---|---|---|---|---|---|
 | KNN | Default | 0.763 | 0.554 | 0.551 | 0.552 | 0.792 |
-| KNN | Tuned | 0.796 | 0.624 | 0.580 | 0.601 | 0.833 |
+| KNN | Tuned | 0.790 | 0.609 | 0.583 | 0.596 | 0.831 |
 | Logistic Regression | Default | 0.806 | 0.658 | 0.556 | 0.603 | 0.842 |
 | Logistic Regression | Tuned | 0.744 | 0.511 | 0.783 | 0.619 | 0.841 |
 | Random Forest | Default | 0.796 | 0.647 | 0.505 | 0.568 | 0.826 |
@@ -71,10 +71,10 @@ pip install -r requirements.txt
 jupyter notebook
 ```
 
-The notebooks were last run with Python 3.14.
+The notebooks were last run with Python 3.13, scikit-learn 1.9 and pandas 3.1. scikit-learn 1.8 or newer is required: the Logistic Regression search switches between L1 and L2 with `l1_ratio`, which older versions ignore unless `penalty="elasticnet"`.
 
 ## Limitations
 
 - All models use the default 0.5 probability threshold; threshold tuning was not explored.
 - Results come from a single train/test split, and no significance test was run between Random Forest and Logistic Regression.
-- The best KNN `k` (31) is at the upper edge of the search grid, so a larger `k` may do slightly better.
+- The Random Forest search sampled 30 of 270 combinations, so a better configuration may exist.
