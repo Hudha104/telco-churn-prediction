@@ -1,0 +1,5 @@
+Group,n,Actual churn rate,Flagged rate,Recall,Precision,False-positive rate
+gender = Female,687,0.281,0.381,0.746,0.55,0.239
+gender = Male,722,0.251,0.382,0.79,0.518,0.246
+SeniorCitizen = No,1187,0.233,0.334,0.721,0.503,0.216
+SeniorCitizen = Yes,222,0.441,0.64,0.898,0.62,0.435
